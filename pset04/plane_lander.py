@@ -1,17 +1,3 @@
-"""A animation of a plane landing, controlled by the user.
-
-The plane begins in a flying state. The user presses the down arrow key to
-start descending. When the plane is close to the ground, the user must
-press the up arrow key to raise the nose, otherwise the plane will crash.
-After the plane touches the ground, the user presses the down arrow key
-to lower the nose. Then they must press the return key to start braking.
-The plane will come to a stop. At this point, the user can press the right
-arrow key to start the plane again. It will accelerate on the ground until
-it is going fast enough, at which point the user presses the up arrow key
-to take off. The plane will then rise to a cruising altitude and fly until
-the user presses the down arrow key to start descending again.
-"""
-
 import math
 from dataclasses import dataclass
 import pygame
@@ -28,6 +14,7 @@ MAX_PLANE_SPEED = 23
 CRUISING_ALTITUDE = 50
 
 pygame.init()
+pygame.font.init() 
 pygame.mixer.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Plane Landing")
@@ -209,23 +196,27 @@ while True:
             pygame.display.quit()
             raise SystemExit
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_DOWN and plane.state == "flying":
+            if event.key == pygame.K_DOWN and plane.state == "flying" or plane.state == "rising" and plane.y < GROUND_LEVEL - 100:
                 plane.rotation = -0.2
                 plane.state = "descending"
-            elif event.key == pygame.K_UP and plane.state == "descending":
+            elif event.key == pygame.K_s and plane.state == "flying":
+                plane.rotation = -0.2
+                plane.state = "descending"
+                plane.speed = 200
+            elif event.key == pygame.K_UP or pygame.K_w and plane.state == "descending":
                 plane.rotation = 0.2
                 if plane.y < GROUND_LEVEL - 100:
                     plane.state = "rising"
                 else:
                     plane.state = "landing"
-            elif event.key == pygame.K_DOWN and plane.state == "touching":
+            elif event.key == pygame.K_DOWN or pygame.K_s and plane.state == "touching":
                 plane.rotation = 0
                 plane.state = "down"
             elif event.key == pygame.K_RETURN and plane.state == "down":
                 plane.state = "braking"
             elif event.key == pygame.K_RIGHT and plane.state == "stopped":
                 plane.state = "starting"
-            elif event.key == pygame.K_UP and plane.state == "starting" \
+            elif event.key == pygame.K_UP or pygame.K_w and plane.state == "starting" \
                     and plane.speed == MAX_PLANE_SPEED:
                 plane.rotation = 0.1
                 plane.state = "rising"
