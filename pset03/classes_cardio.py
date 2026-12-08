@@ -1,5 +1,6 @@
 import math
 
+
 class Rectangle: 
     def __init__(self, width, height):
         self.width = width
@@ -20,19 +21,14 @@ class Circle:
         self.radius = radius
 
     def area(self):
-        return ((math.pi) * (self.radius ** 2))
+        return (math.pi) * (self.radius ** 2)
 
     def circumference(self):
         return 2 * math.pi * self.radius
 
     def __str__(self):
         return f"Circle(radius={self.radius})"
-
-# Write a class called Song, with attributes title, artist, and
-# duration. The duration should be in seconds. The class should
-# have a __str__ method that returns a string representation
-# according the unit tests below, and a method called play that
-# prints a message inferrable from the unit tests below.
+    
 
 class Song:
     def __init__(self, title, artist, duration):
@@ -46,12 +42,6 @@ class Song:
     def play(self):
         print(f"Playing {self.title} by {self.artist} ({self.duration}s)")
 
-# Write a class called Playlist, which contains a list of Song
-# objects. The class should have methods to add a song, play all
-# songs, and a __str__ method that returns a string representation
-# of the playlist, with each song represented as "title by artist
-# (duration)s" and separated by a pipe character (|). If the playlist
-# is empty, the __str__ method should return "Playlist is empty."
 
 class Playlist:
 
@@ -73,8 +63,7 @@ class Playlist:
 
     def __str__(self):    
         if not self.songs:
-            print(f"The playlist '{self.name}' is empty.")
-            return
+            return "Playlist is empty."
         else:
             return f"{self.song1}|{self.song2}|{self.song3}"
 

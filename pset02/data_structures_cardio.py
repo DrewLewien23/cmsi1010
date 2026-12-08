@@ -1,5 +1,6 @@
 from collections import Counter
 
+
 def third_element(t):
     """
     If t is a tuple with at least three elements, return the third
@@ -58,10 +59,7 @@ def contains_duplicates(a):
     """
     if not isinstance(a, list):
         raise TypeError
-    if len(a) != len(set(a)):
-        return True
-    if len(a) == len(set(a)):
-        return False
+    return len(a) != len(set(a))
 
 
 def is_superset(a, b):
@@ -92,6 +90,7 @@ def is_subset(a, b):
         return True 
     else: 
         return False
+
     
 def is_disjoint(a, b):
     """
@@ -106,6 +105,7 @@ def is_disjoint(a, b):
         return True 
     else:
         return False
+
 
 def most_frequent_value_or_values(d):
     """
@@ -125,6 +125,7 @@ def most_frequent_value_or_values(d):
     max_count = max(counts.values())
 
     return {val for val, count in counts.items() if count == max_count}
+
     
 def key_is_in_both_dictionaries(d1, d2, key):
     """

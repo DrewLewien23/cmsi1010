@@ -15,48 +15,48 @@ while True:
 
   if len(adjective or creature or weapon or dessert or adverb or verb or noun or place) > 30:
     print("too long!")
-    sys.exit()
+    break
 
   templates = [
     {
       "text": f"A {adjective} ghost is behind you!", 
-      "Written by": "rtoal"
+      "Author": "rtoal"
     }, 
     {
-      "text": f"Some {adjective} {creature} with a {weapon} is eating {dessert}",
-      "Written by": "rtoal"
+      "text": f"Some {adjective} {creature} with a {weapon} is eating {dessert}.",
+      "Author": "rtoal"
     },
     {
-      "text": f"Look! There is a {adverb} {adjective} {verb} a {noun} in {place}",
-      "Written by": "The whole class"
+      "text": f"Look! There is a {adverb} {adjective} {verb} a {noun} in {place}.",
+      "Author": "The whole class"
     }, 
     {
       "text": f"Watch out for the {creature}! It's headed towards {place}.", 
-      "Written by": "drew" 
+      "Author": "drew" 
     }, 
     {
-      "text": f"The {adjective} {weapon} killed the biiiig {creature}", 
-      "Written by": "drew"
+      "text": f"The {adjective} {weapon} killed the biiiig {creature}.", 
+      "Author": "drew"
     },
     {
-      "text": f"You ate {dessert} at {place}",
-      "Written by": "drew"
+      "text": f"You ate {dessert} at {place}.",
+      "Author": "drew"
     },
     {
       "text": f"Look at the {noun} that is lowkey {adjective}. Run! Do it {adverb}!",
-      "Written by": "drew"
+      "Author": "drew"
     },
     {
       "text": f"GET OUT OF THERE! IT'S A {creature}!!",
-      "Written by": "drew"
+      "Author": "drew"
     },
     {
-      "text": f"That {place} is {adjective}",
-      "Written by": "drew"
+      "text": f"That {place} is {adjective}.",
+      "Author": "drew"
     },
     {
       "text": f"I bet you wish you got a madlib, didn't you?",
-      "Written by": "drew"
+      "Author": "drew"
     },
   ]
 
@@ -64,15 +64,15 @@ while True:
     current_template = random.choice(templates)
     print(current_template) 
 
-  print("")
+  print()
 
   again = input("do you want to play again? ")
 
-  yes_answers = {"yes", "si", "oui", "yup", "bet", "yep", "Y"}
+  yes_answers = {"yes", "si", "oui", "yup", "bet", "yep", "Y", "y"}
 
   if again in yes_answers:
-    print("")
+    print()
     print("Playing again!")
   else: 
-    print("Okay! Bye!")
-    sys.exit()
+    print("Thanks for playing!")
+    break

@@ -7,8 +7,7 @@ def print_square(n):
     ***
     ***
     """
-    # replace the pass statement with your code
-    for i in range(n):
+    for _ in range(n):
         print("*" * n)
 
 
@@ -16,7 +15,6 @@ def is_odd(n):
     """
     Return True if n is odd, False otherwise.
     """
-    # replace the pass statement with your code
     return n % 2 == 1
 
 
@@ -24,7 +22,6 @@ def median_of_three(a, b, c):
     """
     Return the median of three numbers a, b, and c.
     """
-    # replace the pass statement with your code
     return sorted([a, b, c])[1]
 
 
@@ -36,11 +33,8 @@ def is_palindrome(s):
     implement it as a simple check to see if s is equal to its
     reversal.
     """
-    # replace the pass statement with your code
-    if (s == s[:: - 1]):
-        return True
-    else:
-        return False
+
+    return s == s[::-1]
 
 
 def factorial(n):
@@ -51,9 +45,8 @@ def factorial(n):
     positive integers less than or equal to n. Please implement this
     function with a for loop.
     """
-    # replace the pass statement with your code
     product = 1 
-    for i in range(1, n+1):
+    for i in range(1, n + 1):
         product *= i
     return product
 
@@ -79,11 +72,11 @@ def at_beginning_or_end(part, whole):
     """
     Return True if the part is a prefix or a suffix of whole.
     """
-    # replace the pass statement with your code
     if whole.startswith(part) or whole.endswith(part):
         return True
     else:
         return False
+
 
 def longest_string(strings):
     """
@@ -92,9 +85,7 @@ def longest_string(strings):
     If there are multiple strings with the same maximum length, return
     the first one encountered.
     """
-    # replace the pass statement with your code
-    longest = max(strings, key=len)
-    return longest
+    return max(strings, key=len)
 
 
 def collatz(n):
@@ -106,9 +97,7 @@ def collatz(n):
     - If n is odd, the next term is 3n + 1.
     - The sequence ends when it reaches 1.
     """
-    # replace the pass statement with your code
-    if n < 1:
-        return []  
+     
     
     sequence = [n]
     while n > 1:
